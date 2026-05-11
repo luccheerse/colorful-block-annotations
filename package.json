@@ -1,0 +1,94 @@
+{
+  "name": "block-annotations",
+  "displayName": "Block Annotations",
+  "description": "Range block annotations with gutter stripe and minimap markers",
+  "version": "1.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=18.0.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "blockAnnotations.add",
+        "title": "Block Annotations: Add for Selection"
+      },
+      {
+        "command": "blockAnnotations.removeAtCursor",
+        "title": "Block Annotations: Remove at Cursor"
+      },
+      {
+        "command": "blockAnnotations.showAtCursor",
+        "title": "Block Annotations: Show at Cursor"
+      },
+      {
+        "command": "blockAnnotations.listForFile",
+        "title": "Block Annotations: List for Active File"
+      },
+      {
+        "command": "blockAnnotations.clearFile",
+        "title": "Block Annotations: Clear Active File"
+      },
+      {
+        "command": "blockAnnotations.toggleInlineAtCursor",
+        "title": "Block Annotations: Toggle Inline Preview at Cursor"
+      },
+      {
+        "command": "blockAnnotations.editAnnotation",
+        "title": "Block Annotations: Edit Block Annotation"
+      },
+      {
+        "command": "blockAnnotations.deleteAnnotation",
+        "title": "Block Annotations: Delete Block Annotation"
+      },
+      {
+        "command": "blockAnnotations.showInlineById",
+        "title": "Block Annotations: Restore Inline Preview for Annotation"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "blockAnnotations.add",
+          "group": "9_blockAnnotations@1",
+          "when": "editorHasSelection"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "blockAnnotations.add",
+        "key": "ctrl+shift+;",
+        "mac": "cmd+shift+;",
+        "when": "editorTextFocus && editorHasSelection"
+      },
+      {
+        "command": "blockAnnotations.showAtCursor",
+        "key": "ctrl+shift+'",
+        "mac": "cmd+shift+'",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "node ./node_modules/typescript/bin/tsc -p ./",
+    "watch": "node ./node_modules/typescript/bin/tsc -watch -p ./",
+    "package": "npm run compile && vsce package",
+    "package:docker": "docker run --rm -v \"$(pwd)\":/work -w /work node:20-bookworm-slim bash -lc \"npm run package\""
+  },
+  "devDependencies": {
+    "@types/node": "^12.20.55",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "2.22.0",
+    "typescript": "~4.5.5"
+  }
+}
