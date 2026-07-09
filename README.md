@@ -6,9 +6,8 @@
 
 ## 安装
 
-1. **扩展市场**（若已上架）：搜索 **Block Annotations** 安装。
-2. **VSIX**：在 [Releases](https://github.com/luccheerse/colorful-block-annotations/releases) 下载 `.vsix`，在扩展视图里选择 **Install from VSIX…**。
-3. **源码调试**：克隆仓库后执行 `npm install`、`npm run compile`，用 **F5** 启动扩展开发宿主。
+1. **VSIX**：在 [Releases](https://github.com/luccheerse/colorful-block-annotations/releases) 下载 `.vsix`，在扩展视图里选择 **Install from VSIX…**。
+2. **源码调试**：克隆仓库后执行 `npm install`、`npm run compile`，用 **F5** 启动扩展开发宿主。
 
 ---
 
